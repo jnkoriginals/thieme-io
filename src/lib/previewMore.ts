@@ -146,7 +146,7 @@ export const previewMore: Record<Lang, PreviewMore> = {
         educationLabel: "Education",
         education: [
             {
-                title: "B.A. Mobile Media",
+                title: "B.Sc. Mobile Media",
                 place: "Hochschule der Medien Stuttgart",
                 period: "Sep 2023 – expected 2027",
             },
@@ -261,7 +261,7 @@ export const previewMore: Record<Lang, PreviewMore> = {
         educationLabel: "Studium",
         education: [
             {
-                title: "B.A. Mobile Medien",
+                title: "B.Sc. Mobile Medien",
                 place: "Hochschule der Medien Stuttgart",
                 period: "Sep. 2023 – voraussichtlich 2027",
             },
