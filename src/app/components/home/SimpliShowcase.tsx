@@ -54,7 +54,7 @@ export function SimpliShowcase({ lang }: { lang: Lang }) {
                     width={1500}
                     height={1175}
                     sizes='900px'
-                    className='hidden w-[82%] h-auto rounded-3xl ring-1 ring-white/10 md:block'
+                    className='hidden h-auto w-[82%] rounded-3xl shadow-2xl shadow-black/50 ring-1 ring-white/10 md:block'
                 />
                 <a
                     href='#after-simpli-menu'

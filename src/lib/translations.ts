@@ -61,7 +61,7 @@ export const translations = {
             {
                 name: "Torga",
                 description:
-                    "SaaS-Plattform für Handwerksbetriebe — als Soloprojekt entwickelt. Deckt den gesamten Geschäftsprozess ab: von der Erstbesichtigung über Angebote bis zur gesetzeskonformen E-Rechnung (ZUGFeRD / XRechnung). Mit Multi-Tenancy, GPS-Zeiterfassung, Echtzeit-Updates via WebSocket und modularem Feature-Subscription-System.",
+                    "Auftragsarbeit für einen Gartenbaubetrieb mit Ortsterminen, Angeboten, Zeiterfassung und E-Rechnungen. Vor der Fertigstellung übergeben.",
                 type: "Auftragsprojekt",
             },
             {
@@ -85,7 +85,7 @@ export const translations = {
         ],
         contact: {
             heading: "Lass uns reden.",
-            subtext: "Schreib mir einfach, ich melde mich so schnell wie möglich.",
+            subtext: "Du hast eine Frage zu einem Projekt oder eine Idee für eine Zusammenarbeit?",
             nameLabel: "Name",
             namePlaceholder: "Dein Name",
             emailLabel: "E-Mail",
@@ -187,7 +187,7 @@ export const translations = {
             {
                 name: "Torga",
                 description:
-                    "SaaS platform for tradespeople — developed as a solo project. Covers the entire business process: from initial site visits to quotes through to legally compliant e-invoices (ZUGFeRD / XRechnung). With multi-tenancy, GPS time tracking, real-time updates via WebSocket, and a modular feature subscription system.",
+                    "A client project for a landscaping business covering site visits, quotes, time tracking and e-invoices. Handed over before completion.",
                 type: "Client Project",
             },
             {
@@ -211,7 +211,7 @@ export const translations = {
         ],
         contact: {
             heading: "Let's talk.",
-            subtext: "Write to me — I'll get back to you as soon as possible.",
+            subtext: "Have a question about a project or an idea for working together?",
             nameLabel: "Name",
             namePlaceholder: "Your name",
             emailLabel: "Email",

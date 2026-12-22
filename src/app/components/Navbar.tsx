@@ -16,8 +16,7 @@ type SectionId = (typeof SECTION_IDS)[number];
 
 const PRESSABLE = "hover:bg-white/10 active:bg-white/20";
 
-const GLASS =
-    "bg-zinc-800/55 ring-1 ring-white/15 backdrop-blur-2xl backdrop-saturate-[1.8] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_0_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.45)]";
+const GLASS = "glass";
 
 export function Navbar({ lang }: { lang: Lang }) {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -87,11 +86,32 @@ export function Navbar({ lang }: { lang: Lang }) {
         void document.fonts?.ready.then(measure);
         return () => window.removeEventListener("resize", measure);
     }, [activeId, lang]);
+    // The open menu closes on navigation, on Escape and when the layout turns desktop.
+    useEffect(() => setMenuOpen(false), [pathname]);
+    useEffect(() => {
+        if (!menuOpen) return;
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setMenuOpen(false);
+                document.getElementById("menu-toggle")?.focus();
+            }
+        };
+        const desktop = window.matchMedia("(min-width: 768px)");
+        const onChange = () => desktop.matches && setMenuOpen(false);
+        window.addEventListener("keydown", onKey);
+        desktop.addEventListener("change", onChange);
+        return () => {
+            window.removeEventListener("keydown", onKey);
+            desktop.removeEventListener("change", onChange);
+        };
+    }, [menuOpen]);
+
     const otherLang: Lang = lang === "de" ? "en" : "de";
     const otherLangHref = `/${otherLang}${pathname?.replace(new RegExp(`^/${lang}`), "") ?? ""}`;
 
     return (
         <header className="fixed inset-x-0 top-3 z-50 px-3">
+            <div aria-hidden="true" className="nav-fade" />
             <nav className="mx-auto grid h-14 max-w-3xl grid-cols-[1fr_auto] items-stretch gap-2 md:grid-cols-[1fr_auto_1fr]">
                 <Link
                     href={`/${lang}`}
@@ -122,7 +142,7 @@ export function Navbar({ lang }: { lang: Lang }) {
                 >
                     <span
                         aria-hidden="true"
-                        className={`absolute top-2 bottom-2 rounded-full bg-white/15 transition-[left,width,opacity] duration-300 ease-out motion-reduce:transition-none ${activeId ? "opacity-100" : "opacity-0"}`}
+                        className={`glass-selection absolute top-2 bottom-2 rounded-full transition-[left,width,opacity] duration-300 ease-out motion-reduce:transition-none ${activeId ? "opacity-100" : "opacity-0"}`}
                         style={{ left: marker.left, width: marker.width }}
                     />
                     {navLinks.map((link) => (
@@ -150,8 +170,11 @@ export function Navbar({ lang }: { lang: Lang }) {
 
                     {/* Mobile menu button */}
                     <button
+                        id='menu-toggle'
+                        type='button'
                         onClick={() => setMenuOpen((o) => !o)}
-                        className={`md:hidden p-2 rounded-full transition-colors ${PRESSABLE}`}
+                        aria-controls='mobile-menu'
+                        className={`md:hidden flex h-10 w-10 items-center justify-center rounded-full transition-colors ${PRESSABLE}`}
                         aria-label={lang === "de" ? "Menü öffnen oder schließen" : "Toggle menu"}
                         aria-expanded={menuOpen}
                     >
@@ -166,17 +189,21 @@ export function Navbar({ lang }: { lang: Lang }) {
 
             {/* Mobile dropdown */}
             {menuOpen && (
-                <div className={`md:hidden mx-auto mt-2 max-w-3xl rounded-3xl ${GLASS}`}>
-                    <div className="px-5 py-3 flex flex-col">
+                <div
+                    id='mobile-menu'
+                    className={`md:hidden mx-auto mt-2 max-w-3xl rounded-3xl motion-safe:animate-[menu-in_180ms_ease-out] ${GLASS}`}
+                >
+                    <div className="flex flex-col p-2">
                         {navLinks.map((link) => (
                             <a
                                 key={link.href}
                                 href={link.href}
                                 onClick={() => setMenuOpen(false)}
                                 aria-current={activeId === link.id ? "location" : undefined}
-                                className={`text-base hover:text-zinc-50 transition-colors py-2.5 ${activeId === link.id ? "font-medium text-white" : "text-zinc-300"}`}
+                                className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base transition-colors ${PRESSABLE} ${activeId === link.id ? "bg-white/10 font-medium text-white" : "text-zinc-300 hover:text-zinc-50"}`}
                             >
                                 {link.label}
+                                <span aria-hidden="true" className="text-zinc-500">→</span>
                             </a>
                         ))}
                     </div>

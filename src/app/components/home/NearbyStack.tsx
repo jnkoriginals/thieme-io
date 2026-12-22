@@ -1,5 +1,6 @@
 "use client";
 
+import {English,Local} from "./Locale";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
@@ -154,7 +155,7 @@ function Card({
             {saved && (
                 <span className='absolute left-[1.333em] top-[1.333em] inline-flex items-center gap-[0.333em] rounded-full bg-black/35 px-[0.833em] py-[0.417em] text-[0.75em] font-semibold backdrop-blur-[10px]'>
                     <BookmarkIcon className='h-[1em] w-[1em]' />
-                    Gemerkt
+                    <Local de="Gemerkt" en="Saved" />
                 </span>
             )}
         </article>
@@ -403,7 +404,7 @@ function GoButton({
             className='absolute flex items-center justify-center gap-[0.5em] rounded-full font-semibold text-[#fffefe]'
         >
             <NavigateIcon className='h-[1.25em] w-[1.25em]' />
-            Auf geht&apos;s!
+            <Local de="Auf geht&apos;s!" en="Let's go!" />
         </motion.button>
     );
 }
@@ -529,7 +530,7 @@ export function NearbyStack({ lang }: { lang: Lang }) {
     };
 
     return (
-        <div className='mx-auto w-full max-w-[18rem]'>
+        <English.Provider value={lang==='en'}><div className='mx-auto w-full max-w-[18rem]'>
             <PhoneFrame>
                 <div
                     ref={screen}
@@ -690,6 +691,6 @@ export function NearbyStack({ lang }: { lang: Lang }) {
                 </div>
             </PhoneFrame>
             <p className='mt-4 text-center text-xs text-white/60'>{text.hint}</p>
-        </div>
+        </div></English.Provider>
     );
 }

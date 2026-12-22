@@ -13,7 +13,7 @@ export function ClosingFooter({ lang }: { lang: Lang }) {
             <hr className={DIVIDER} />
             <p
                 aria-hidden='true'
-                className='whitespace-nowrap text-center text-[13.5vw] font-semibold leading-[0.95] tracking-[-0.05em] text-zinc-100'
+                className='select-none whitespace-nowrap bg-gradient-to-b from-zinc-100 to-zinc-500 bg-clip-text text-center text-[13.5vw] font-semibold leading-[0.95] tracking-[-0.05em] text-transparent'
             >
                 Jannik Thieme
             </p>

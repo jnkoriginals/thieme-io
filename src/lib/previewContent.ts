@@ -52,17 +52,17 @@ export const previewContent: Record<Lang, PreviewContent> = {
     en: {
         intro: {
             role: "Product Engineer · Stuttgart",
-            before: "Hi, I'm Jannik. I build products from the first idea to launch. Right now that's ",
+            before: "Hi, I'm Jannik. I build products from the first idea to launch. I’m currently building ",
             simpli: "Simpli",
-            middle: ", a menu platform for restaurants, alongside software engineering at ",
+            middle: ", a digital menu platform for restaurants. I also work as a software developer at ",
             mercedes: "Mercedes-Benz",
             after: ".",
             note: "Mobile Media Student at HdM Stuttgart, graduating 2027",
         },
         simpli: {
-            headline: "Restaurant menus, digital in 3 minutes.",
-            body: "Restaurants upload the menu they already have, AI turns it into a digital one, and guests open it by QR code. Owners can then change everything by chatting with an assistant.",
-            story: "Solo project. The idea started in 2023, a first prototype covered only the digital menu, and after that I developed it into a full SaaS.",
+            headline: "From printed menu to digital menu in minutes.",
+            body: "Restaurants upload an existing menu. Simpli extracts dishes and prices, and guests open the published menu with a QR code. Owners can ask the assistant to suggest edits and review them before saving.",
+            story: "I built both sides of Simpli, from the editor restaurants use to the menu guests see at the table.",
             caseStudy: "Read the case study",
             demo: "Open the editor demo",
             text: {
@@ -94,7 +94,7 @@ export const previewContent: Record<Lang, PreviewContent> = {
                 "Built with Ionic and React and wrapped with Capacitor for iOS and Android.",
             ],
             storyHeading: "How it started",
-            story: "nearby began as a fourth-semester project at HdM Stuttgart, built by a team of five from April to July 2025. We presented it at the university, and it was featured in edit.Magazin. In 2026 I reworked the app: a photo-first card design, smoother swipe animations with haptic feedback, a new onboarding, and my own backend that keeps the Google API key off the device and limits costs per device and day.",
+            story: "Five of us built nearby at HdM Stuttgart from April to July 2025. We presented it at the university and edit.Magazin covered it. In 2026 I continued on my own. I redesigned the cards and onboarding, added haptic feedback and built a backend that keeps the Google API key on the server and limits requests.",
             press: "Read the press article",
             text: {
                 screenAlt:
@@ -110,17 +110,17 @@ export const previewContent: Record<Lang, PreviewContent> = {
     de: {
         intro: {
             role: "Product Engineer · Stuttgart",
-            before: "Hi, ich bin Jannik. Ich entwickle Produkte von der ersten Idee bis zum Launch. Gerade arbeite ich an ",
+            before: "Hi, ich bin Jannik. Ich entwickle Produkte von der ersten Idee bis zum Launch. Mein aktuelles Projekt ist ",
             simpli: "Simpli",
-            middle: ", einer Plattform für digitale Speisekarten. Außerdem entwickle ich Software bei ",
+            middle: ", eine Plattform für digitale Speisekarten. Außerdem arbeite ich als Werkstudent bei ",
             mercedes: "Mercedes-Benz",
             after: ".",
             note: "Mobile-Medien-Studium an der HdM Stuttgart, Abschluss 2027",
         },
         simpli: {
-            headline: "In 3 Minuten zur digitalen Speisekarte.",
-            body: "Restaurants laden ihre Speisekarte einfach hoch, die KI macht daraus eine digitale Version und Gäste rufen sie per QR-Code auf. Änderungen erledigt man danach im Chat mit dem Assistenten.",
-            story: "Ein Soloprojekt: Die Idee entstand 2023, der erste Prototyp bestand nur aus der digitalen Karte. Anschließend habe ich daraus ein vollständiges SaaS-Produkt gemacht.",
+            headline: "In wenigen Minuten zur digitalen Speisekarte.",
+            body: "Restaurants laden ihre bisherige Speisekarte hoch. Simpli übernimmt Gerichte und Preise. Gäste öffnen die veröffentlichte Karte per QR-Code. Änderungen lassen sich im Chat vorbereiten und vor dem Speichern prüfen.",
+            story: "Ich habe Simpli selbst entwickelt, vom Editor für die Restaurants bis zur Karte, die Gäste am Tisch sehen.",
             caseStudy: "Case Study lesen",
             demo: "Editor-Demo öffnen",
             text: {
@@ -151,7 +151,7 @@ export const previewContent: Record<Lang, PreviewContent> = {
                 "Gebaut mit Ionic und React, per Capacitor als App für iOS und Android verpackt.",
             ],
             storyHeading: "Wie alles anfing",
-            story: "nearby begann als Projekt im vierten Semester an der HdM Stuttgart: zu fünft, von April bis Juli 2025. Wir haben die App an der Hochschule präsentiert, und das edit.Magazin hat darüber berichtet. 2026 habe ich sie überarbeitet: ein neues Kartendesign mit dem Foto im Mittelpunkt, flüssigere Swipe-Animationen mit haptischem Feedback, ein neues Onboarding und ein eigenes Backend. Es hält den Google-API-Schlüssel vom Gerät fern und begrenzt die Kosten pro Gerät und Tag.",
+            story: "Von April bis Juli 2025 haben wir nearby zu fünft an der HdM Stuttgart entwickelt und dort vorgestellt. Das edit.Magazin hat darüber berichtet. 2026 habe ich die App allein weiterentwickelt. Ich habe die Karten und die Einführung in die App überarbeitet, haptisches Feedback ergänzt und ein Backend gebaut, das den Google-API-Schlüssel schützt und Anfragen begrenzt.",
             press: "Presseartikel lesen",
             text: {
                 screenAlt:

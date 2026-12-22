@@ -1,5 +1,7 @@
 "use client";
 
+import {useContext} from "react";
+import {English,Local} from "./Locale";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -47,6 +49,7 @@ export function NearbyGoScreen({
     /** Shown instead of leaving the site: the demo only says where the app would go. */
     routeNote: string;
 }) {
+    const english=useContext(English);
     const reduceMotion = useReducedMotion();
     const root = useRef<HTMLDivElement>(null);
     const minutes = walkingMinutes(place.distance);
@@ -113,7 +116,7 @@ export function NearbyGoScreen({
             <motion.div {...step(5)} className='flex px-[1em] pt-[0.5em]'>
                 <button
                     type='button'
-                    aria-label='Zurück zur Karte'
+                    aria-label={english?"Back to card":"Zurück zur Karte"}
                     onClick={onClose}
                     className='grid h-[2.5em] w-[2.5em] place-items-center rounded-full bg-[#f3f1f7] active:scale-90 transition-transform'
                 >
@@ -174,7 +177,7 @@ export function NearbyGoScreen({
                         style={{ color: PRIMARY }}
                         className='text-[0.9375em] font-extrabold'
                     >
-                        Auf geht&apos;s!
+                        <Local de="Auf geht&apos;s!" en="Let's go!" />
                     </motion.p>
                     <motion.h2
                         {...step(2)}
@@ -198,7 +201,7 @@ export function NearbyGoScreen({
                             className='inline-flex items-center gap-[0.385em] rounded-full bg-[rgba(52,18,116,0.12)] px-[0.769em] py-[0.385em] text-[0.8125em] font-semibold leading-none whitespace-nowrap'
                         >
                             <WalkIcon className='h-[1.154em] w-[1.154em]' />≈{" "}
-                            {minutes} Min. zu Fuß
+                            {minutes} <Local de="Min. zu Fuß" en="min walk" />
                         </span>
                         <PlaceFacts place={place} />
                     </motion.div>
@@ -216,7 +219,7 @@ export function NearbyGoScreen({
                     className='flex h-[3.5em] items-center justify-center gap-[0.5em] rounded-full font-semibold text-[#fffefe] shadow-[0_6px_20px_rgba(20,10,45,0.18)] transition-transform active:scale-[0.97]'
                 >
                     <NavigateIcon className='h-[1.25em] w-[1.25em]' />
-                    Route starten
+                    <Local de="Route starten" en="Start directions" />
                 </button>
                 <button
                     type='button'
@@ -241,14 +244,14 @@ export function NearbyGoScreen({
                     ) : (
                         <BookmarkOutlineIcon className='h-[1.25em] w-[1.25em]' />
                     )}
-                    {saved ? "Gemerkt" : "Für später merken"}
+                    {saved ? <Local de="Gemerkt" en="Saved" /> : <Local de="Für später merken" en="Save for later" />}
                 </button>
                 <button
                     type='button'
                     onClick={onKeepLooking}
                     className='h-[3em] rounded-full font-semibold text-[#666] transition-colors active:bg-[#f3f1f7]'
                 >
-                    Doch weitersuchen
+                    <Local de="Doch weitersuchen" en="Keep looking" />
                 </button>
             </motion.div>
             <AnimatePresence>
