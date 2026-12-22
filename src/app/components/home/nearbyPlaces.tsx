@@ -1,5 +1,5 @@
+import {Local} from "./Locale";
 // Shared pieces of the nearby demo, copied from the app's PlaceCard, PlaceFacts and GoScreen.
-// The app screen itself is German, so the demo stays German in both languages.
 
 export type Category = { label: string; icon: string; color: string };
 
@@ -177,7 +177,7 @@ export function PlaceFacts({
                 <span
                     className={`h-[0.538em] w-[0.538em] rounded-full ${place.open ? "bg-[#63a938] shadow-[0_0_0_0.23em_rgba(99,169,56,0.25)]" : "bg-[#e53935]"}`}
                 />
-                {place.open ? "Jetzt geöffnet" : "Geschlossen"}
+                {place.open ? <Local de="Jetzt geöffnet" en="Open now" /> : <Local de="Geschlossen" en="Closed" />}
             </li>
             <li className={pill}>{place.distance} m</li>
             <li className={pill}>

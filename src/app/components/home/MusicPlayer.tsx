@@ -5,14 +5,14 @@ import { previewMore } from "@/lib/previewMore";
 import type { Lang } from "@/lib/translations";
 import { ExternalIcon } from "@/app/components/ExternalIcon";
 
-const SPOTIFY_URL = "https://open.spotify.com/artist/7MABHmoRroJdBAYLz0OQSj";
-const TRACK_URL = "https://soundcloud.com/jnkoriginals/mission-success-6";
+const TRACK_ID = "7iIZ5H7Bqkoj6lXLQtKj92";
+const SPOTIFY_URL = `https://open.spotify.com/track/${TRACK_ID}`;
 
-// SoundCloud only loads, and sound only starts, after the visitor clicks play.
+// Load Spotify only after the visitor opens the player.
 export function MusicPlayer({ lang }: { lang: Lang }) {
     const text = previewMore[lang].music;
     const [open, setOpen] = useState(false);
-    const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(TRACK_URL)}&auto_play=true&color=%234f46e5&show_comments=false&show_reposts=false&show_teaser=false&visual=false`;
+    const playerUrl = `https://open.spotify.com/embed/track/${TRACK_ID}?theme=0`;
 
     const spotifyLink = (
         <a
@@ -31,8 +31,8 @@ export function MusicPlayer({ lang }: { lang: Lang }) {
                 <iframe
                     src={playerUrl}
                     title={text.title}
-                    allow='autoplay'
-                    className='h-[166px] w-full rounded-2xl border-0'
+                    allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'
+                    className='h-[152px] w-full rounded-2xl border-0'
                 />
                 <div className='mt-2 flex flex-wrap gap-x-5 gap-y-1'>
                     <button
@@ -49,12 +49,12 @@ export function MusicPlayer({ lang }: { lang: Lang }) {
     }
 
     return (
-        <div className='mt-6 flex items-center gap-3 text-sm'>
+        <div className='mt-8 flex items-center gap-3 text-sm'>
             <button
                 type='button'
                 onClick={() => setOpen(true)}
                 aria-label={text.play}
-                className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 transition-transform hover:scale-105 motion-reduce:transform-none'
+                className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-zinc-950 shadow-[0_6px_20px_-6px_rgba(52,211,153,0.45)] transition-transform hover:scale-105 active:scale-95 motion-reduce:transform-none'
             >
                 <svg
                     viewBox='0 0 24 24'

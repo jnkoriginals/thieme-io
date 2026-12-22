@@ -8,6 +8,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
 
     return [
+        ...["prost", "nearby", "torga"].flatMap((slug) => {
+            const de = "https://thieme.io/de/work/" + slug,
+                en = "https://thieme.io/en/work/" + slug;
+            return [de, en].map((url) => ({
+                url,
+                alternates: { languages: { de, en, "x-default": de } },
+            }));
+        }),
         {
             url: caseStudyLanguages.de,
             lastModified: new Date(),

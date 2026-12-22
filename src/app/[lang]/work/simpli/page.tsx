@@ -1,3 +1,9 @@
+import {
+    Guide,
+    End,
+    MenuCompare,
+    Performance,
+} from "@/app/components/studies/Study";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClosingFooter } from "@/app/components/home/ClosingFooter";
@@ -44,7 +50,7 @@ export default async function SimpliCaseStudy({ params }: Props) {
             <article className={`${SHELL} pt-32 md:pt-40`}>
                 <Link
                     href={`/${lang}#projects`}
-                    className='text-sm text-zinc-400 transition-colors hover:text-zinc-100'
+                    className='inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-zinc-100'
                 >
                     {content.back}
                 </Link>
@@ -53,14 +59,8 @@ export default async function SimpliCaseStudy({ params }: Props) {
                     <h1 className='text-4xl font-medium tracking-[-0.035em] text-zinc-50 md:text-[3.25rem]'>
                         {content.title}
                     </h1>
-                    <p className='mt-6 text-lg leading-relaxed text-zinc-300'>
+                    <p className='mt-6 text-lg leading-relaxed text-zinc-300 md:text-xl md:leading-relaxed'>
                         {content.intro}
-                    </p>
-                    <p className='mt-3 text-base leading-relaxed text-zinc-400'>
-                        {content.story}
-                    </p>
-                    <p className='mt-3 text-sm text-zinc-400'>
-                        {content.stackLabel}: {content.stack}
                     </p>
                     <div className='mt-5 flex flex-wrap gap-x-6 gap-y-2 text-base'>
                         <a
@@ -69,7 +69,8 @@ export default async function SimpliCaseStudy({ params }: Props) {
                             rel='noopener noreferrer'
                             className='font-medium text-zinc-100 transition-colors hover:text-indigo-300'
                         >
-                            {content.live}<ExternalIcon />
+                            {content.live}
+                            <ExternalIcon />
                         </a>
                         <a
                             href={`https://www.dashboard.simpli.menu/demo.html?lng=${lang}`}
@@ -77,14 +78,26 @@ export default async function SimpliCaseStudy({ params }: Props) {
                             rel='noopener noreferrer'
                             className='text-zinc-400 transition-colors hover:text-zinc-100'
                         >
-                            {content.demo}<ExternalIcon />
+                            {content.demo}
+                            <ExternalIcon />
                         </a>
                     </div>
+                    <Guide
+                        lang={lang}
+                        slug='simpli'
+                        sections={content.sections.map(
+                            (section) => section.heading,
+                        )}
+                    />
                 </header>
 
                 <div className='flex flex-col gap-16 md:gap-20'>
-                    {content.sections.map((section) => (
-                        <section key={section.heading}>
+                    {content.sections.map((section, i) => (
+                        <section
+                            key={section.heading}
+                            id={"part-" + i}
+                            className='scroll-mt-28'
+                        >
                             <h2 className='text-2xl font-medium tracking-[-0.02em] text-zinc-100'>
                                 {section.heading}
                             </h2>
@@ -98,8 +111,24 @@ export default async function SimpliCaseStudy({ params }: Props) {
                                     </p>
                                 ))}
                             </div>
-                            {section.facts && (
-                                <dl className='mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3'>
+                            {i === 0 && <MenuCompare lang={lang} />}
+                            {i === 4 && (
+                                <div className='glass-panel mt-8 p-6 text-zinc-300 sm:p-7'>
+                                    <h3 className='text-lg font-medium text-white'>
+                                        {lang === "de"
+                                            ? "Der erste Erfolg ist eine veröffentlichte Karte"
+                                            : "The first milestone is a published menu"}
+                                    </h3>
+                                    <p className='mt-3 leading-relaxed'>
+                                        {lang === "de"
+                                            ? "Anfangs wollte ich vor allem das Bearbeiten einzelner Gerichte einfach machen. Wer schon eine Speisekarte hatte, musste aber erst jede einzelne Zeile übertragen. Heute ist die vorhandene Karte der Ausgangspunkt. Nach dem Import prüft das Restaurant die Gerichte und Preise und veröffentlicht die Karte."
+                                            : "At first I focused on making individual dishes easy to edit. A restaurant with an existing menu still had to enter it line by line. Today the existing menu is the starting point. After import, the owner reviews the dishes and prices and publishes the menu."}
+                                    </p>
+                                </div>
+                            )}
+                            {i === 6 && <Performance lang={lang} />}
+                            {section.facts && i !== 6 && (
+                                <dl className='mt-8 grid grid-cols-1 gap-6 border-t border-white/10 pt-6 sm:grid-cols-3'>
                                     {section.facts.map((fact) => (
                                         <div
                                             key={fact.label}
@@ -108,15 +137,18 @@ export default async function SimpliCaseStudy({ params }: Props) {
                                             <dt className='text-sm text-zinc-400'>
                                                 {fact.label}
                                             </dt>
-                                            <dd className='text-2xl font-medium tracking-[-0.02em] text-zinc-100'>
+                                            <dd className='text-2xl font-medium tabular-nums tracking-[-0.02em] text-zinc-100'>
                                                 {fact.value}
                                             </dd>
                                         </div>
                                     ))}
                                 </dl>
                             )}
+                            {section.architecture && <p className="mt-4 text-sm leading-6 text-zinc-400">{content.stack}</p>}
                             {section.architecture && (
-                                <ArchitectureDiagram content={section.architecture} />
+                                <ArchitectureDiagram
+                                    content={section.architecture}
+                                />
                             )}
                             {section.diagram && (
                                 <FlowDiagram content={section.diagram} />
@@ -129,6 +161,7 @@ export default async function SimpliCaseStudy({ params }: Props) {
                         </section>
                     ))}
                 </div>
+                <End lang={lang} slug='simpli' />
             </article>
             <ClosingFooter lang={lang} />
         </main>

@@ -60,7 +60,7 @@ export function ContactSection({ lang }: { lang: Lang }) {
                 </a>
             </p>
             </div>
-            <form onSubmit={submit} className='overflow-hidden rounded-3xl bg-zinc-900 ring-1 ring-white/10 transition-shadow focus-within:ring-white/30'>
+            <form onSubmit={submit} className='glass-panel overflow-hidden transition-shadow focus-within:ring-white/30'>
                 <div className='grid divide-y divide-white/10 border-b border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0'>
                     <input
                         name='name'
@@ -114,7 +114,7 @@ export function ContactSection({ lang }: { lang: Lang }) {
                         disabled={
                             status === "loading" || status === "success"
                         }
-                        className='order-2 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-950 transition-opacity hover:opacity-80 disabled:opacity-50'
+                        className='order-2 min-h-10 rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-950 shadow-[inset_0_-1px_0_rgba(0,0,0,0.12)] transition-[background-color,opacity,transform] hover:bg-white active:scale-[.98] disabled:opacity-50 motion-reduce:active:scale-100'
                     >
                         {status === "loading"
                             ? text.sending
@@ -122,6 +122,9 @@ export function ContactSection({ lang }: { lang: Lang }) {
                               ? text.sent
                               : `${text.send} →`}
                     </button>
+                    {status === "success" && (
+                        <p role='status' className='sr-only'>{text.sent}</p>
+                    )}
                     {status === "error" && (
                         <p role='alert' className='order-1 mr-auto pl-2 text-sm text-red-400'>{text.error}</p>
                     )}

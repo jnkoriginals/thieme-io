@@ -17,26 +17,22 @@ type CaseStudy = {
     back: string;
     title: string;
     intro: string;
-    story: string;
     live: string;
     demo: string;
-    stackLabel: string;
     stack: string;
     sections: CaseStudySection[];
 };
 
 export const simpliCaseStudy: Record<Lang, CaseStudy> = {
     en: {
-        metaTitle: "Simpli case study — Jannik Thieme",
+        metaTitle: "Simpli · Jannik Thieme",
         metaDescription:
             "How Simpli grew from a menu filter idea into a full platform, why the first customers left, and what I built because of it.",
-        back: "← Back to projects",
+        back: "← Projects",
         title: "Simpli",
-        intro: "A digital menu platform for restaurants. Owners upload the menu they already have, AI turns it into a digital one, and guests open it by QR code. This is how it got there, and the decisions behind it that you can't see from the outside.",
-        story: "Solo project. The idea started in 2023, a first prototype covered only the digital menu, and after that I developed it into a full SaaS.",
+        intro: "I started Simpli in 2023 to make restaurant menus easier to read on a phone. I built both the editor restaurants use to publish their menus and the mobile menu guests open with a QR code.",
         live: "Visit Simpli",
         demo: "Try the editor",
-        stackLabel: "Stack",
         stack: "Next.js · React · Firebase · Gemini · Stripe · Nx · Vercel",
         sections: [
             {
@@ -49,7 +45,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 heading: "From prototype to platform",
                 paragraphs: [
                     "It began as nothing more than a prototype of the digital menu. Then I realised restaurants also need a dashboard to set up their menu quickly and easily, so I rebuilt everything from scratch.",
-                    "It was never only about the technology, though. Going to a restaurant is always a bit like stepping into another world, and that world shouldn't get lost on the menu. So Simpli offers different themes and further customization, such as own colours, fonts, header layouts and backgrounds, that let each restaurant keep its corporate identity.",
+                    "A menu is part of a restaurant’s identity. Owners can choose a theme and adjust the colours, fonts, header and background to match their space.",
                     "I also deliberately separated QR codes from menus. Every code lives on its own and can be assigned any menu, automatically if you like: one menu at lunchtime, another in the evening.",
                 ],
             },
@@ -76,7 +72,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 },
             },
             {
-                heading: "Then came AI",
+                heading: "Where AI helps",
                 paragraphs: [
                     "The better AI became, the more it could take off restaurants' hands. Translations and suggestions for allergens and tags came first, followed later by spell-checking.",
                 ],
@@ -84,10 +80,10 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
             {
                 heading: "Why the first customers left",
                 paragraphs: [
-                    "Then came the first setback: my first registered customers didn't renew their subscription. When I looked for the reason, it turned out they had never finished setting up their menu. The barrier was right at the start.",
+                    "My first customers didn't renew their subscription. When I looked for the reason, it turned out they had never finished setting up their menu. The barrier was right at the start.",
                     "So I rethought the setup. An onboarding flow now guides new users step by step to their first published menu, and AI import cuts creating a menu from around 30 minutes to under 3, depending on the menu.",
-                    "And since nobody wants to dig through submenus for the right setting in the age of ChatGPT, I added an AI assistant that helps with any question or change across the account and its menus, and carries them out where possible.",
-                    "All of this is live now, but without new customers there's no proof yet that it removes the barrier. The number I'll watch is how many sign-ups reach a published menu.",
+                    "Some settings were buried in submenus. I added a chat assistant so owners could describe a change, review the proposal and confirm it.",
+                    "The new onboarding is live. It’s too early to tell whether more restaurants finish setting up their menus.",
                 ],
                 facts: [
                     { value: "30 → under 3 min", label: "to create a menu, depending on the menu" },
@@ -98,7 +94,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 paragraphs: [
                     "One decision shaped the assistant more than any other. Owners change their menu by chatting, for example raising every starter by 5%, and the obvious build gives the model write access. I didn't want that: this is a live menu that guests rely on, and a wrong tool call or instructions hidden in imported text shouldn't be able to change it on their own.",
                     "So the Cloud Function only talks to the model. Every tool call goes back to the dashboard, which validates it against the real menu and shows it as a proposal. Nothing is written until the owner confirms. Writes then go through the owner's normal permissions, which Firestore rules enforce on the server, and each change can be undone. Account, billing and imprint settings aren't changeable through chat at all, the assistant can only link to them.",
-                    "The trade-off is one extra click per change, which I accepted on purpose. A bad suggestion can still appear, but only as a visible before and after that the owner has to approve. Each turn is also capped at 4 model rounds and 8 tool calls per message, so a looping model can't run up costs.",
+                    "The trade-off is one extra click per change, which I accepted on purpose. A bad suggestion can still appear, but only as a visible before and after that the owner has to approve. Each message is capped at four model rounds and eight tool calls, so a looping model can't run up costs.",
                 ],
                 diagram: {
                     propose: "The model proposes",
@@ -144,7 +140,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 ],
             },
             {
-                heading: "Keeping the business safe",
+                heading: "Limiting costs and abuse",
                 paragraphs: [
                     "AI calls cost real money per request, so usage is reserved in a Firestore transaction before the model runs and released again if the request fails with an error. Concurrent requests can't slip past a plan's limit, and a failed request doesn't use up the quota.",
                     "A trial is limited to one per payment method, so a new account doesn't mean a new trial. One-off purchases are confirmed right after payment, with a scheduled job as a backstop for customers who never make it back from the bank's verification page.",
@@ -153,16 +149,14 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
         ],
     },
     de: {
-        metaTitle: "Simpli Case Study — Jannik Thieme",
+        metaTitle: "Simpli · Jannik Thieme",
         metaDescription:
             "Wie aus der Idee, Speisekarten filtern zu können, eine Plattform wurde, warum die ersten Kunden absprangen und was ich daraufhin gebaut habe.",
-        back: "← Zurück zu den Projekten",
+        back: "← Projekte",
         title: "Simpli",
-        intro: "Eine Plattform für digitale Speisekarten. Restaurants laden ihre bestehende Speisekarte hoch, KI macht daraus eine digitale Karte, und Gäste öffnen sie per QR-Code. Hier erzähle ich, wie es dazu kam und welche Entscheidungen dahinterstecken, die man von außen nicht sieht.",
-        story: "Ein Soloprojekt: Die Idee entstand 2023, der erste Prototyp bestand nur aus der digitalen Karte. Anschließend habe ich daraus ein vollständiges SaaS-Produkt gemacht.",
+        intro: "Seit 2023 entwickle ich Simpli, damit Gäste Speisekarten bequem auf dem Handy lesen können. Restaurants laden ihre bestehende Karte in meinen Editor hoch und veröffentlichen sie über einen QR-Code.",
         live: "Zu Simpli",
         demo: "Editor ausprobieren",
-        stackLabel: "Stack",
         stack: "Next.js · React · Firebase · Gemini · Stripe · Nx · Vercel",
         sections: [
             {
@@ -175,7 +169,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 heading: "Vom Prototyp zur Plattform",
                 paragraphs: [
                     "Am Anfang stand nur ein Prototyp der digitalen Karte. Dann wurde mir klar, dass Restaurants auch ein Dashboard brauchen, mit dem sie ihre Karte schnell und einfach einrichten können. Also habe ich alles noch einmal von vorn gebaut.",
-                    "Dabei ging es nie nur um die Technik. Ein Restaurantbesuch ist immer auch ein kleiner Ausflug in eine andere Welt, und die darf auf der Karte nicht verloren gehen. Deshalb bietet Simpli verschiedene Themes und Anpassungen wie eigene Farben, Schriften, Header-Layouts und Hintergründe. So bleibt jedes Restaurant auch auf der Karte unverkennbar es selbst.",
+                    "Die Speisekarte gehört zum Auftritt eines Restaurants. Deshalb lassen sich Farben, Schriften, Kopfbereich und Hintergrund für jedes Design anpassen.",
                     "Auch die QR-Codes habe ich bewusst von den Karten getrennt. Jeder Code steht für sich und lässt sich einer beliebigen Karte zuweisen, auf Wunsch automatisch: mittags die eine, abends die andere.",
                 ],
             },
@@ -202,7 +196,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 },
             },
             {
-                heading: "Dann kam die KI",
+                heading: "Wo KI hilft",
                 paragraphs: [
                     "Je besser KI wurde, desto mehr konnte sie den Restaurants abnehmen. Zuerst Übersetzungen und Vorschläge für Allergene und Tags, später auch die Rechtschreibprüfung.",
                 ],
@@ -212,8 +206,8 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 paragraphs: [
                     "Dann kam der erste Rückschlag: Meine ersten Kunden verlängerten ihr Abo nicht. Als ich dem nachging, stellte sich heraus, dass sie ihre Karte nie fertig eingerichtet hatten. Die Hürde lag also ganz am Anfang.",
                     "Also habe ich die Einrichtung von Grund auf überarbeitet. Neue Nutzer werden jetzt Schritt für Schritt bis zur ersten veröffentlichten Karte geführt, und der KI-Import verkürzt das Anlegen einer Karte je nach Umfang von rund 30 auf unter 3 Minuten.",
-                    "Und weil im Zeitalter von ChatGPT niemand mehr in Untermenüs nach der richtigen Einstellung suchen will, gibt es jetzt einen KI-Assistenten. Er hilft bei jeder Frage und Änderung rund um Konto und Karten und setzt sie nach Möglichkeit direkt um.",
-                    "Das alles ist live, aber ohne neue Kunden ist noch nicht belegt, dass es die Hürde wirklich beseitigt. Entscheidend wird sein, wie viele Registrierungen es bis zur veröffentlichten Karte schaffen.",
+                    "Einige Einstellungen waren tief in Untermenüs versteckt. Im Chat können Restaurants die gewünschte Änderung beschreiben, den Vorschlag prüfen und bestätigen.",
+                    "Die neue Einrichtung ist online. Ob damit mehr Restaurants ihre Karte fertigstellen, lässt sich noch nicht beurteilen.",
                 ],
                 facts: [
                     { value: "30 → unter 3 Min.", label: "zum Anlegen einer Karte, je nach Umfang" },

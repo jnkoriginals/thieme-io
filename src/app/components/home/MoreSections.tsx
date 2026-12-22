@@ -12,20 +12,39 @@ const WORK_STYLE: Record<
     string,
     { accent: string; panel: string; width: number; height: number }
 > = {
-    Perky: { accent: "text-amber-300", panel: "bg-[#4a3212]", width: 500, height: 1082 },
-    Torga: { accent: "text-sky-400", panel: "bg-[#12324a]", width: 1200, height: 934 },
-    "Gaia Protocol": { accent: "text-red-400", panel: "bg-[#4a1518]", width: 1920, height: 1080 },
+    Perky: {
+        accent: "text-amber-300",
+        panel: "bg-[#4a3212]",
+        width: 500,
+        height: 1082,
+    },
+    Torga: {
+        accent: "text-sky-400",
+        panel: "bg-[#12324a]",
+        width: 1200,
+        height: 934,
+    },
+    "Gaia Protocol": {
+        accent: "text-red-400",
+        panel: "bg-[#4a1518]",
+        width: 1920,
+        height: 1080,
+    },
 };
 
 // Every tile is the same: a colour panel with the whole image centred inside.
-function WorkTile({ item }: { item: WorkItem }) {
+function WorkTile({ item, lang }: { item: WorkItem; lang: Lang }) {
     const style = WORK_STYLE[item.name];
 
     return (
         <li>
             <div
-                className={`relative aspect-[4/3] overflow-hidden rounded-3xl ${style.panel}`}
+                className={`relative isolate aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] ${style.panel}`}
             >
+                <div
+                    aria-hidden='true'
+                    className='pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_60%_at_50%_0%,rgba(255,255,255,0.08),transparent_70%)]'
+                />
                 <div className='absolute inset-0 flex items-center justify-center gap-3 p-5'>
                     {item.phoneScreens ? (
                         item.phoneScreens.map((screen) => (
@@ -36,7 +55,7 @@ function WorkTile({ item }: { item: WorkItem }) {
                                 width={style.width}
                                 height={style.height}
                                 sizes='160px'
-                                className='h-full w-auto rounded-xl'
+                                className='h-full w-auto rounded-xl shadow-lg shadow-black/30'
                             />
                         ))
                     ) : (
@@ -46,7 +65,7 @@ function WorkTile({ item }: { item: WorkItem }) {
                             width={style.width}
                             height={style.height}
                             sizes='(max-width: 768px) 100vw, 320px'
-                            className='max-h-full w-auto max-w-full rounded-xl'
+                            className='max-h-full w-auto max-w-full rounded-xl shadow-lg shadow-black/30'
                         />
                     )}
                 </div>
@@ -59,6 +78,17 @@ function WorkTile({ item }: { item: WorkItem }) {
             <p className={`mt-1 ${BODY}`}>{item.body}</p>
             <p className={`mt-2 ${SMALL}`}>
                 {item.type}
+                {item.name === "Torga" && (
+                    <a
+                        className='arrow-link ml-3 inline-flex items-baseline gap-1 font-medium text-sky-300 transition-colors hover:text-sky-200'
+                        href={`/${lang}/work/torga`}
+                    >
+                        {lang === "de" ? "Case Study lesen" : "Read the case study"}
+                        <span aria-hidden='true' className='arrow'>
+                            →
+                        </span>
+                    </a>
+                )}
                 {item.links.map((link) => (
                     <span key={link.href}>
                         {" · "}
@@ -68,7 +98,8 @@ function WorkTile({ item }: { item: WorkItem }) {
                             rel='noopener noreferrer'
                             className={`font-medium transition-opacity hover:opacity-80 ${style.accent}`}
                         >
-                            {link.label}<ExternalIcon />
+                            {link.label}
+                            <ExternalIcon />
                         </a>
                     </span>
                 ))}
@@ -87,7 +118,7 @@ function AboutGroup({
     children: ReactNode;
 }) {
     return (
-        <div id={id} className='mt-10 scroll-mt-24'>
+        <div id={id} className='mt-12 scroll-mt-24'>
             <h3 className={LEAD}>{label}</h3>
             <div className='mt-4 flex flex-col gap-5'>{children}</div>
         </div>
@@ -111,9 +142,7 @@ function AboutRow({
                         {place}
                     </span>
                 </p>
-                {detail && (
-                    <p className={`mt-1 ${BODY}`}>{detail.join(" ")}</p>
-                )}
+                {detail && <p className={`mt-1 ${BODY}`}>{detail.join(" ")}</p>}
             </div>
         </div>
     );
@@ -125,24 +154,58 @@ export function MoreSections({ lang }: { lang: Lang }) {
     return (
         <>
             <hr className={DIVIDER} />
-            <section>
+            <section id='more' className='scroll-mt-24'>
                 <Reveal>
                     <div className={SHELL}>
                         <h2 className={TITLE}>{more.workHeading}</h2>
                     </div>
                     <ul className='mx-auto mt-8 grid w-full max-w-5xl gap-10 px-6 md:grid-cols-3 md:gap-6'>
                         {more.work.map((item) => (
-                            <WorkTile key={item.name} item={item} />
+                            <WorkTile key={item.name} item={item} lang={lang} />
                         ))}
                     </ul>
+                    <div className='mx-auto mt-10 max-w-5xl px-6'>
+                        {[
+                            [
+                                "SysPulse",
+                                "Swift · macOS",
+                                lang === "de"
+                                    ? "Live-Diagramme zeigen CPU, Speicher und Netzwerk. Swift Task Groups scannen Ordner parallel und vergleichen den Speicherbedarf mit dem Vortag."
+                                    : "Live charts track CPU, memory and network activity. Swift task groups scan folders concurrently to show where disk usage has grown since yesterday.",
+                            ],
+                            [
+                                "jLinks",
+                                "Playwright · Supabase",
+                                lang === "de"
+                                    ? "Bei jedem Pull Request startet GitHub Actions eine lokale Datenbank, prüft Zugriffsregeln und führt Browser-Tests aus."
+                                    : "On every pull request, GitHub Actions starts a local database, checks row-level access rules and runs browser tests.",
+                            ],
+                        ].map(([name, stack, detail]) => (
+                            <details
+                                key={name}
+                                className='group border-t border-white/10 last:border-b'
+                            >
+                                <summary className='-mx-3 flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl px-3 py-5 text-lg font-medium tracking-[-0.01em] text-white transition-colors hover:bg-white/[.03] [&::-webkit-details-marker]:hidden'>
+                                    {name}
+                                    <span className='text-sm font-normal text-zinc-400'>
+                                        {stack}
+                                    </span>
+                                    <span
+                                        className='ml-auto flex h-8 w-8 items-center justify-center rounded-full text-xl font-light text-zinc-400 ring-1 ring-inset ring-white/10 group-open:rotate-45 group-hover:text-zinc-100 motion-safe:transition-transform motion-safe:duration-200'
+                                        aria-hidden
+                                    >
+                                        +
+                                    </span>
+                                </summary>
+                                <p className={`max-w-2xl pb-6 ${BODY}`}>{detail}</p>
+                            </details>
+                        ))}
+                    </div>
                 </Reveal>
             </section>
 
             <hr className={DIVIDER} />
-            <section
-                id='experience'
-                className={`${SHELL} scroll-mt-24`}
-            >
+            <section id='experience' className={`${SHELL} scroll-mt-24`}>
                 <h2 className={TITLE}>{more.aboutHeading}</h2>
                 <p className={`mt-4 ${BODY}`}>{more.about}</p>
                 <AboutGroup label={more.experienceLabel}>
@@ -165,7 +228,9 @@ export function MoreSections({ lang }: { lang: Lang }) {
                                 key={group.category}
                                 className='md:grid md:grid-cols-[10rem_1fr] md:gap-6'
                             >
-                                <dt className={`${SMALL} inline leading-6 md:block`}>
+                                <dt
+                                    className={`${SMALL} inline leading-6 md:block`}
+                                >
                                     {group.category}
                                     <span className='md:hidden'>: </span>
                                 </dt>
