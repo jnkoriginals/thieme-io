@@ -3,7 +3,7 @@ export type Lang = "de" | "en";
 export const translations = {
     de: {
         metadata: {
-            title: "Jannik Thieme – Product Engineer",
+            title: "Jannik Thieme – Product Engineer in Stuttgart",
             description:
                 "Product Engineer aus Stuttgart. Gerade arbeite ich an Simpli, einer Plattform für digitale Speisekarten. Außerdem entwickle ich Software bei Mercedes-Benz.",
         },
@@ -129,7 +129,7 @@ export const translations = {
     },
     en: {
         metadata: {
-            title: "Jannik Thieme – Product Engineer",
+            title: "Jannik Thieme – Product Engineer in Stuttgart",
             description:
                 "Product engineer based in Stuttgart. I build and run Simpli, a SaaS for restaurants, alongside software engineering work at Mercedes-Benz.",
         },

@@ -27,7 +27,10 @@ export function middleware(request: NextRequest) {
 
     const locale = getPreferredLocale(request);
     const redirectPath = pathname === '/' ? '' : pathname;
-    return NextResponse.redirect(new URL(`/${locale}${redirectPath}`, request.url));
+    const response = NextResponse.redirect(new URL(`/${locale}${redirectPath}`, request.url));
+    // The target depends on this header, so caches must not reuse it across languages.
+    response.headers.set('Vary', 'Accept-Language');
+    return response;
 }
 
 export const config = {

@@ -1,4 +1,6 @@
 import { ProstStatus } from "@/app/components/home/ProstStatus";
+import { JsonLd } from "@/app/components/JsonLd";
+import { profileJsonLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { previewContent } from "@/lib/previewContent";
@@ -45,6 +47,7 @@ export default async function PreviewPage({ params }: Props) {
 
     return (
         <main>
+            <JsonLd data={profileJsonLd(lang)} />
             <section className={`${SHELL} pt-36 md:pt-44`}>
                 <HeroAvatar />
                 <h1 className='mt-8 text-5xl font-semibold leading-[1.02] tracking-[-0.045em] text-zinc-50 md:text-7xl'>

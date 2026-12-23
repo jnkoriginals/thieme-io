@@ -5,6 +5,8 @@ import {
     Performance,
 } from "@/app/components/studies/Study";
 import type { Metadata } from "next";
+import { JsonLd } from "@/app/components/JsonLd";
+import { caseStudyJsonLd, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ClosingFooter } from "@/app/components/home/ClosingFooter";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
@@ -24,21 +26,16 @@ const resolveLang = (lang: string): Lang =>
     lang in translations ? (lang as Lang) : "de";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { lang } = await params;
-    const content = simpliCaseStudy[resolveLang(lang)];
+    const lang = resolveLang((await params).lang);
+    const content = simpliCaseStudy[lang];
 
-    return {
-        title: content.metaTitle,
+    return pageMetadata({
+        lang,
+        path: "/work/simpli",
+        title: `${content.metaTitle} · Jannik Thieme`,
         description: content.metaDescription,
-        alternates: {
-            canonical: `https://thieme.io/${lang}/work/simpli`,
-            languages: {
-                de: "https://thieme.io/de/work/simpli",
-                en: "https://thieme.io/en/work/simpli",
-                "x-default": "https://thieme.io/de/work/simpli",
-            },
-        },
-    };
+        type: "article",
+    });
 }
 
 export default async function SimpliCaseStudy({ params }: Props) {
@@ -47,6 +44,16 @@ export default async function SimpliCaseStudy({ params }: Props) {
 
     return (
         <main>
+            <JsonLd
+                data={caseStudyJsonLd({
+                    lang,
+                    path: "/work/simpli",
+                    name: content.title,
+                    headline: content.metaTitle,
+                    description: content.metaDescription,
+                    stack: content.stack,
+                })}
+            />
             <article className={`${SHELL} pt-32 md:pt-40`}>
                 <Link
                     href={`/${lang}#projects`}
