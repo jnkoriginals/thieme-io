@@ -25,7 +25,7 @@ type CaseStudy = {
 
 export const simpliCaseStudy: Record<Lang, CaseStudy> = {
     en: {
-        metaTitle: "Simpli · Jannik Thieme",
+        metaTitle: "Simpli: building a digital menu platform for restaurants",
         metaDescription:
             "How Simpli grew from a menu filter idea into a full platform, why the first customers left, and what I built because of it.",
         back: "← Projects",
@@ -149,7 +149,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
         ],
     },
     de: {
-        metaTitle: "Simpli · Jannik Thieme",
+        metaTitle: "Simpli: Plattform für digitale Speisekarten",
         metaDescription:
             "Wie aus der Idee, Speisekarten filtern zu können, eine Plattform wurde, warum die ersten Kunden absprangen und was ich daraufhin gebaut habe.",
         back: "← Projekte",

@@ -1,3 +1,4 @@
+import { prostProgress } from "@/lib/studies";
 import type { Lang } from "@/lib/translations";
 
 export function ProstStatus({ lang }: { lang: Lang }) {
@@ -11,21 +12,7 @@ export function ProstStatus({ lang }: { lang: Lang }) {
 
 export function ProstProgress({ lang }: { lang: Lang }) {
     const de = lang === "de";
-    const rows = de
-        ? [
-              ["Getränkeerkennung", "Prototyp getestet"],
-              ["Backend", "Grundfunktionen umgesetzt"],
-              ["App für iOS und Android", "In Entwicklung"],
-              ["Kartendesign und Bedienung", "In Arbeit"],
-              ["Veröffentlichung", "Termin noch offen"],
-          ]
-        : [
-              ["Drink recognition", "Prototype tested"],
-              ["Backend", "Core features implemented"],
-              ["iOS and Android app", "In development"],
-              ["Card design and interactions", "In progress"],
-              ["Public release", "No date set"],
-          ];
+    const rows = prostProgress[lang];
     return (
         <details className='group mt-6 rounded-3xl border border-white/15 bg-gradient-to-br from-teal-300/10 to-indigo-400/5 px-5 shadow-[inset_0_1px_1px_#ffffff18]'>
             <summary className='flex cursor-pointer list-none items-center justify-between gap-3 py-4 font-medium text-zinc-100 [&::-webkit-details-marker]:hidden'>
