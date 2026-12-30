@@ -55,6 +55,15 @@ export default async function ImpressumPage({ params }: Props) {
                     </LegalSection>
 
                     <LegalSection title={l.section2Title}>
+                        <p>
+                            {l.phoneLabel}:{" "}
+                            <a
+                                href='tel:+4915204437036'
+                                className='underline underline-offset-4 decoration-neutral-300 dark:decoration-neutral-600 hover:decoration-neutral-900 dark:hover:decoration-neutral-100 transition-colors'
+                            >
+                                +49 1520 4437036
+                            </a>
+                        </p>
                         <p>{l.contactText}</p>
                         <p>
                             <Link
