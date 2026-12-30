@@ -7,6 +7,8 @@ type CaseStudySection = {
     paragraphs: string[];
     facts?: { value: string; label: string }[];
     assistantDemo?: boolean;
+    /** Shows the performance comparison in place of the facts. */
+    performanceDemo?: boolean;
     diagram?: FlowDiagramContent;
     architecture?: ArchitectureDiagramContent;
 };
@@ -90,10 +92,23 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 ],
             },
             {
+                heading: "Speeding up the menu import",
+                paragraphs: [
+                    "When a restaurant uploads a photo or PDF of its menu, Gemini reads it into a draft for the owner to review. Most of the time went into writing one long answer per file. So I split the work up. First I ask Gemini to list the sections and dish names on each page. Then I send out requests in parallel, each covering the details of six dishes. I read the notes, colours and allergen key separately and merge everything into one draft.",
+                    "At first I passed along just the section names and dish counts. In one of three runs, eleven pizzas went missing. Now I give every dish on the list an ID and ask again for any IDs missing from the response. If Gemini still can't read a dish, it stays in the draft marked as uncertain. I also check the list against the pages to catch dishes it missed in the first place. In my tests, long menus imported two to three times faster. One-page menus barely changed.",
+                ],
+                facts: [
+                    {
+                        value: "7–30 s, down from 8–60 s",
+                        label: "to import eight menus individually, ranging from 1 to 21 pages, tested on 29 Dec 2026",
+                    },
+                ],
+            },
+            {
                 heading: "The model proposes, the dashboard executes",
                 paragraphs: [
                     "One decision shaped the assistant more than any other. Owners change their menu by chatting, for example raising every starter by 5%, and the obvious build gives the model write access. I didn't want that: this is a live menu that guests rely on, and a wrong tool call or instructions hidden in imported text shouldn't be able to change it on their own.",
-                    "So the Cloud Function only talks to the model. Every tool call goes back to the dashboard, which validates it against the real menu and shows it as a proposal. Nothing is written until the owner confirms. Writes then go through the owner's normal permissions, which Firestore rules enforce on the server, and each change can be undone. Account, billing and imprint settings aren't changeable through chat at all, the assistant can only link to them.",
+                    "So the Cloud Function only talks to the model. Every tool call goes back to the dashboard, which validates it against the real menu and shows it as a proposal. Nothing is written until the owner confirms. Writes go through the owner's normal permissions, enforced by Firestore rules on the server. Owners can undo ordinary edits like price or text changes, but not deletions, photo replacements, AI-generated images, imports or the creation of menus or locations. Account, billing and imprint settings aren't changeable through chat at all, the assistant can only link to them.",
                     "The trade-off is one extra click per change, which I accepted on purpose. A bad suggestion can still appear, but only as a visible before and after that the owner has to approve. Each message is capped at four model rounds and eight tool calls, so a looping model can't run up costs.",
                 ],
                 diagram: {
@@ -110,6 +125,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
             },
             {
                 heading: "The request nobody sees",
+                performanceDemo: true,
                 paragraphs: [
                     "A scanned code hits a redirect before any of the menu loads, so the guest looks at nothing until it answers. Measured against production it took about 370 ms to first byte, roughly double the menu page it redirects to, for a response the guest never sees.",
                     "It was doing four sequential Firestore round-trips, including a blocking analytics write. The write now runs after the response through waitUntil, because a plain floating promise dies with the serverless function. The two remaining reads run in parallel and are cached, reusing the cache tags the menu page already has, so deactivating a restaurant still stops its codes on the next scan. It now takes about 215 ms.",
@@ -214,10 +230,23 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
                 ],
             },
             {
+                heading: "Wie ich den KI-Import beschleunigt habe",
+                paragraphs: [
+                    "Lädt ein Restaurant ein Foto oder PDF seiner Karte hoch, liest Gemini die Karte aus und das Restaurant prüft den Entwurf. Am längsten dauerte es, bis Gemini die ganze Antwort geschrieben hatte. Deshalb teile ich die Arbeit jetzt auf. Pro Seite lasse ich zuerst die Kategorien und Gerichte auflisten. Dann laufen viele Anfragen parallel, jede für die Details von sechs Gerichten. Hinweise, Farben und die Allergenlegende lese ich separat aus und füge alles zu einem Entwurf zusammen.",
+                    "Anfangs habe ich nur die Namen der Kategorien und die Anzahl der Gerichte weitergegeben. In einem von drei Durchläufen fehlten plötzlich elf Pizzen. Jetzt bekommt jedes Gericht auf der Liste eine ID. Fehlt eine ID in der Antwort, frage ich noch mal nach. Bleibt ein Gericht unleserlich, steht es als unsicher im Entwurf. Ein zusätzlicher Abgleich mit den Seiten soll Gerichte finden, die schon auf der ersten Liste fehlten. Lange Karten ließen sich im Test zwei- bis dreimal so schnell importieren, bei einseitigen Karten änderte sich kaum etwas.",
+                ],
+                facts: [
+                    {
+                        value: "7–30 statt 8–60 Sek.",
+                        label: "Importdauer bei acht Speisekarten mit 1 bis 21 Seiten, gemessen am 29.12.2026",
+                    },
+                ],
+            },
+            {
                 heading: "Das Modell schlägt vor, das Dashboard führt aus",
                 paragraphs: [
                     "Keine Entscheidung hat den Assistenten so geprägt wie diese. Restaurants ändern ihre Karte per Chat, erhöhen zum Beispiel alle Vorspeisen um 5 %, und am naheliegendsten wäre es, dem Modell dafür Schreibzugriff zu geben. Das wollte ich nicht: Gäste verlassen sich auf diese Karte, und ein falscher Tool-Aufruf oder in importiertem Text versteckte Anweisungen dürfen sie nicht einfach ändern können.",
-                    "Deshalb spricht die Cloud Function nur mit dem Modell. Jeder Tool-Aufruf geht zurück ans Dashboard, das ihn gegen die echte Karte prüft und als Vorschlag anzeigt. Geschrieben wird erst, wenn das Restaurant bestätigt hat, und zwar mit den normalen Rechten des Kontos, die Firestore Rules serverseitig durchsetzen. Jede Änderung lässt sich rückgängig machen. Konto, Abrechnung und Impressum sind per Chat gar nicht änderbar, dorthin kann der Assistent nur verlinken.",
+                    "Deshalb spricht die Cloud Function nur mit dem Modell. Jeder Tool-Aufruf geht zurück ans Dashboard, das ihn gegen die echte Karte prüft und als Vorschlag anzeigt. Geschrieben wird erst, wenn das Restaurant bestätigt hat, und zwar mit den normalen Rechten des Kontos, die Firestore Rules serverseitig durchsetzen. Normale Änderungen an Preisen oder Texten lassen sich rückgängig machen, Löschungen, ersetzte Fotos, KI-Bilder, Importe und neu angelegte Karten oder Standorte dagegen nicht. Konto, Abrechnung und Impressum sind per Chat gar nicht änderbar, dorthin kann der Assistent nur verlinken.",
                     "Das kostet pro Änderung einen zusätzlichen Klick, und den nehme ich bewusst in Kauf. Ein schlechter Vorschlag kann zwar weiterhin auftauchen, aber nur als sichtbarer Vorher-Nachher-Vergleich, den das Restaurant freigeben muss. Außerdem ist jede Nachricht auf 4 Modellrunden und 8 Tool-Aufrufe begrenzt, damit ein Modell in einer Schleife keine Kosten hochtreiben kann.",
                 ],
                 diagram: {
@@ -234,6 +263,7 @@ export const simpliCaseStudy: Record<Lang, CaseStudy> = {
             },
             {
                 heading: "Die Anfrage, die niemand sieht",
+                performanceDemo: true,
                 paragraphs: [
                     "Nach dem Scan landet man zuerst bei einer Weiterleitung, und bis die antwortet, sehen Gäste gar nichts. In Produktion dauerte das rund 370 ms bis zum ersten Byte, etwa doppelt so lange wie die Kartenseite dahinter. Und das für eine Antwort, die nie jemand zu Gesicht bekommt.",
                     "Der Grund waren vier aufeinanderfolgende Firestore-Zugriffe, darunter ein blockierender Schreibvorgang für die Analytics. Der läuft jetzt per waitUntil erst nach der Antwort, denn ein nicht abgewartetes Promise würde zusammen mit der Serverless-Funktion abgebrochen. Die beiden verbleibenden Lesezugriffe laufen parallel und werden gecacht. Dabei nutzen sie die Cache-Tags der Kartenseite mit, sodass die Codes eines deaktivierten Restaurants gleich beim nächsten Scan nicht mehr funktionieren. Jetzt sind es rund 215 ms.",
