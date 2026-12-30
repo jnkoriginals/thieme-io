@@ -11,7 +11,7 @@ export const studies = {
             ],
             [
                 "From a photo to a collection",
-                "You take a photo in the app, confirm the drink and share your card in the friends feed. Friends can respond with an emoji or a photo. We’re planning weekly challenges that unlock special reward cards.",
+                "You take a photo in the app, confirm the drink and share your card in the friends feed. You can invite friends by QR code and they can reply with an emoji or a photo of their own. The challenges screen shows your progress on weekly challenges, local challenges and milestones. A new set of weekly challenges rotates in automatically. We’re planning special cards as rewards, but we haven’t settled on a design yet.",
             ],
             [
                 "What runs on the phone",
@@ -27,7 +27,7 @@ export const studies = {
             ],
             [
                 "Reading the label",
-                "In 4 of 24 brand tests the model guessed the wrong brand from appearance alone. In the Apple Vision prototype I read the label and match the text against known brands. If nothing matches, the field stays blank. This test doesn’t cover Android.",
+                "In 4 of 24 brand tests the model guessed the wrong brand from appearance alone. In the Apple Vision prototype I read the label and match the text against known brands. If nothing matches, the field stays blank. I’ve since added label reading to the app using Apple Vision on iOS and ML Kit on Android. I don’t have Android test results yet.",
             ],
             [
                 "Choosing a model for the phone",
@@ -45,7 +45,7 @@ export const studies = {
             ],
             [
                 "Vom Foto zur Sammlung",
-                "Du machst ein Foto in der App, bestätigst das Getränk und teilst die Karte im Freundeskreis. Wer sie im Feed sieht, kann mit einem Emoji oder einem eigenen Foto antworten. Für wöchentlich wechselnde Challenges planen wir besondere Karten als Belohnung.",
+                "Du machst ein Foto in der App, bestätigst das Getränk und teilst die Karte im Freundeskreis. Freunde kannst du per QR-Code einladen. Im Feed können sie mit einem Emoji oder einem eigenen Foto antworten. Auf einer eigenen Seite siehst du deinen Fortschritt bei wöchentlichen und lokalen Challenges sowie bei Meilensteinen. Jede Woche kommen automatisch neue Challenges dazu. Als Belohnung planen wir besondere Karten. Wie die aussehen sollen, ist noch offen.",
             ],
             [
                 "Was auf dem Handy passiert",
@@ -61,7 +61,7 @@ export const studies = {
             ],
             [
                 "Warum Prost das Etikett liest",
-                "Bei 4 von 24 Markentests lag das Modell mit seiner Einschätzung anhand des Flaschenbilds falsch. Im Prototyp lese ich deshalb mit Apple Vision das Etikett aus und gleiche den Text mit bekannten Marken ab. Ohne Treffer bleibt das Feld leer. Android war nicht Teil dieses Tests.",
+                "Bei 4 von 24 Markentests lag das Modell mit seiner Einschätzung anhand des Flaschenbilds falsch. Im Prototyp lese ich deshalb mit Apple Vision das Etikett aus und gleiche den Text mit bekannten Marken ab. Ohne Treffer bleibt das Feld leer. In der App lese ich die Etiketten inzwischen unter iOS mit Apple Vision und unter Android mit ML Kit aus. Für Android liegen noch keine Testergebnisse vor.",
             ],
             [
                 "Welches Modell eignet sich fürs Smartphone?",
@@ -163,16 +163,18 @@ export type StudySlug = keyof typeof studies;
 
 export const prostProgress = {
     de: [
-        ["Getränkeerkennung", "Prototyp getestet"],
+        ["Getränkeerkennung", "Prototyp getestet, Etikettenerkennung in der App umgesetzt"],
         ["Backend", "Grundfunktionen umgesetzt"],
         ["App für iOS und Android", "In Entwicklung"],
+        ["Challenges", "In der App umgesetzt, interner Webeditor vorhanden"],
         ["Kartendesign und Bedienung", "In Arbeit"],
         ["Veröffentlichung", "Termin noch offen"],
     ],
     en: [
-        ["Drink recognition", "Prototype tested"],
+        ["Drink recognition", "Prototype tested, label reading implemented in the app"],
         ["Backend", "Core features implemented"],
         ["iOS and Android app", "In development"],
+        ["Challenges", "Implemented in the app with an internal web editor"],
         ["Card design and interactions", "In progress"],
         ["Public release", "No date set"],
     ],

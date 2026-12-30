@@ -133,8 +133,8 @@ export default async function SimpliCaseStudy({ params }: Props) {
                                     </p>
                                 </div>
                             )}
-                            {i === 6 && <Performance lang={lang} />}
-                            {section.facts && i !== 6 && (
+                            {section.performanceDemo && <Performance lang={lang} />}
+                            {section.facts && !section.performanceDemo && (
                                 <dl className='mt-8 grid grid-cols-1 gap-6 border-t border-white/10 pt-6 sm:grid-cols-3'>
                                     {section.facts.map((fact) => (
                                         <div
