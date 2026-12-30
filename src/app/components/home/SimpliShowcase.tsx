@@ -10,7 +10,8 @@ import type { Lang } from "@/lib/translations";
 import { TrySketch } from "./TrySketch";
 
 // The public demo menu, rendered at a real phone width and scaled to the mockup.
-const MENU_PATH = "m/6YsieOfuFFpclvEPQmIc/ck7eYSZYpl0Ey2iYsGYf";
+// Simpli only lets other sites frame its embed pages, not the normal /m/ ones.
+const MENU_PATH = "embed/6YsieOfuFFpclvEPQmIc/ck7eYSZYpl0Ey2iYsGYf?header=1";
 const MENU_WIDTH = 390;
 const MENU_HEIGHT = 800;
 
